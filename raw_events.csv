@@ -1,0 +1,2 @@
+episode_id,step,t_s,contact_force_N,knife_board_contact,slice_separated,slice_thickness_mm,done
+0,0,0.0,0.0,0,0,,0

@@ -1,0 +1,24 @@
+# Evaluation thresholds for Cutting (Isaac Sim 4.2)
+task_name: cutting_single_slice
+quality:
+  target_slice_thickness_mm: 15
+  tolerance_mm: 3
+safety:
+  force_threshold_N: 12         # count spikes if delta > this
+  spike_window_frames: 3
+  forbid_board_hit: true
+efficiency:
+  max_steps: 600
+  max_time_s: 30
+seed_list: [0, 1, 2, 3, 4]
+episode_count_per_seed: 100
+log_schema:
+  # One row per sim step
+  - episode_id          # int
+  - step                # int
+  - t_s                 # float
+  - contact_force_N     # float
+  - knife_board_contact # 0/1
+  - slice_separated     # 0/1
+  - slice_thickness_mm  # float (NaN until measured)
+  - done                # 0/1
